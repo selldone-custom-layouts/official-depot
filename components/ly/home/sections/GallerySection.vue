@@ -18,7 +18,7 @@
               <span class="g-lb"><bdi>{{ catTitle(tile.cat) }}</bdi></span>
             </router-link>
             <router-link v-else :class="['gt', 'plate', tile.r]" :to="productTo(tile.p)">
-              <span class="pl"><img :src="img(tile.p)" alt="" loading="lazy" /></span>
+              <span class="pl"><img :src="img(tile.p)" :srcset="photoSrcset(img(tile.p), thumb(tile.p))" alt="" loading="lazy" sizes="(max-width: 760px) 45vw, 280px" @error="dropSrcset" /></span>
               <span class="g-lb">{{ tile.p.title }}</span>
             </router-link>
           </template>

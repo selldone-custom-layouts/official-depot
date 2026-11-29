@@ -62,7 +62,7 @@
           <p>{{ t("dp.ls.dealsP", "Prices drop when the shop opens an offer. Each one ends when the shop ends it.") }}</p>
         </div>
         <div class="dp-dealband-p">
-          <router-link v-for="p in dealTop" :key="p.id" :to="productTo(p)"><span class="dp-pic"><img :src="img(p, true)" alt="" /></span><b>{{ t("dp.card.off", "{n}% off", { n: pv(p).off }) }}</b></router-link>
+          <router-link v-for="p in dealTop" :key="p.id" :to="productTo(p)"><span class="dp-pic"><img :src="img(p, true)" :srcset="pset(p)" alt="" sizes="(max-width: 760px) 40vw, 160px" @error="dropSrcset" /></span><b>{{ t("dp.card.off", "{n}% off", { n: pv(p).off }) }}</b></router-link>
         </div>
       </div>
     </section>
@@ -253,7 +253,7 @@ import LyEmpty from "../ui/LyEmpty.vue";
 import LyCard from "../ui/LyCard.vue";
 import LyStrip from "./LyStrip.vue";
 import { bySells, catOf, catTitle, catTo, closeLayer, ly, fmtDate, inCat, layer, loadDm, money, priceView, productImage, productTo, specGroups, specValue, toggleLayer } from "../ly";
-import { percentOff } from "../../kalio/kalio-catalog";
+import { dropSrcset, percentOff, productSrcset } from "../../kalio/kalio-catalog";
 import { journalPage, postRoute } from "../../kalio/pages/kalio-journal";
 import { currentCurrency, isRtl, regionState, signOf } from "../../region-switcher/region";
 import { breakable, fitInCircle } from "../../bakini/fit-in-circle";
@@ -660,6 +660,11 @@ export default {
     img(p, big = false) {
       return productImage(p, big ? null : 128);
     },
+    /* the 128px copy or a resized one at the size it is shown, the full photo as the src */
+    pset(p) {
+      return productSrcset(p);
+    },
+    dropSrcset,
     topImg(c) {
       const top = bySells(inCat(c.id))[0];
       return top ? productImage(top, 128) : null;

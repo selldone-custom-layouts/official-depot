@@ -13,7 +13,7 @@
             <source v-if="photoSq" :srcset="photoSq" media="(max-width: 560px)" />
             <img :src="photo" alt="" class="dp-hero-img" decoding="async" fetchpriority="high" />
           </picture>
-          <span v-else-if="best[0]" aria-hidden="true" class="dp-hero-cut"><img :src="img(best[0])" alt="" /></span>
+          <span v-else-if="best[0]" aria-hidden="true" class="dp-hero-cut"><img :src="img(best[0])" :srcset="pset(best[0])" alt="" sizes="(max-width: 760px) 70vw, 440px" @error="dropSrcset" /></span>
           <span class="dp-hero-t">
             <span class="dp-kick">{{ t("dp.home.heroKick", "Tools for every job") }}</span>
             <b>{{ t("dp.home.heroH", "Drill, cut, sand, measure, fix") }}</b>
@@ -25,14 +25,14 @@
           <span class="dp-kick">{{ t("dp.home.liveOffers", "Live offers") }}</span>
           <b>{{ t("dp.home.upTo", "Up to {n}% off", { n: offMax }) }}</b>
           <span>{{ t("dp.home.offersP", "Price drops on tools across the shop") }}</span>
-          <span class="dp-hero-imgs"><span v-for="p in offers.slice(0, 3)" :key="p.id" class="dp-pic"><img :src="img(p)" alt="" /></span></span>
+          <span class="dp-hero-imgs"><span v-for="p in offers.slice(0, 3)" :key="p.id" class="dp-pic"><img :src="img(p)" :srcset="pset(p)" alt="" sizes="112px" @error="dropSrcset" /></span></span>
           <span class="btn sm dp-btn-w">{{ t("dp.home.seeDeals", "See the deals") }}</span>
         </router-link>
         <router-link v-else-if="newest.length" :to="newTo" class="dp-hero-deal">
           <span class="dp-kick">{{ t("dp.home.justIn", "Just in") }}</span>
           <b>{{ t("dp.hdr.whatsNew", "What's new") }}</b>
           <span>{{ t("dp.home.newP", "The newest tools in the shop") }}</span>
-          <span class="dp-hero-imgs"><span v-for="p in newest.slice(0, 3)" :key="p.id" class="dp-pic"><img :src="img(p)" alt="" /></span></span>
+          <span class="dp-hero-imgs"><span v-for="p in newest.slice(0, 3)" :key="p.id" class="dp-pic"><img :src="img(p)" :srcset="pset(p)" alt="" sizes="112px" @error="dropSrcset" /></span></span>
           <span class="btn sm dp-btn-w">{{ t("dp.home.seeNew", "See what's new") }}</span>
         </router-link>
       </div>

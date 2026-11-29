@@ -18,7 +18,7 @@
           </li>
         </ul>
         <div v-if="facts.courier" class="how-card">
-          <router-link v-if="howPlate" :to="productTo(howPlate)" aria-hidden="true" class="hc-ph" tabindex="-1"><img :src="img(howPlate)" alt="" loading="lazy" /></router-link>
+          <router-link v-if="howPlate" :to="productTo(howPlate)" aria-hidden="true" class="hc-ph" tabindex="-1"><img :src="img(howPlate)" :srcset="photoSrcset(img(howPlate), thumb(howPlate))" alt="" loading="lazy" sizes="(max-width: 760px) 60vw, 360px" @error="dropSrcset" /></router-link>
           <div class="hc-tx">
             <h3>{{ facts.courier.title }}</h3>
             <p>{{ courierNote }}</p>

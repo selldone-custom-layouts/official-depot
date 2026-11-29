@@ -7,7 +7,7 @@
       <div class="dp-tiles">
         <router-link v-for="(p, i) in offers.slice(0, 7)" :key="p.id" :class="['dp-tile', 's' + (i % 3)]" :to="productTo(p)">
           <span v-if="p.brand" class="brand-plate"><bdi>{{ p.brand }}</bdi></span>
-          <span class="dp-pic"><img :src="img(p)" alt="" loading="lazy" /></span>
+          <span class="dp-pic"><img :src="img(p)" :srcset="pset(p)" alt="" loading="lazy" sizes="128px" @error="dropSrcset" /></span>
           <b>{{ t("dp.home.saveAmt", "Save {amount}", { amount: money(pv(p).save) }) }}</b>
           <span class="dp-tile-n"><bdi>{{ shortTitle(p) }}</bdi></span>
           <ly-icon name="arrow" />

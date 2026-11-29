@@ -16,8 +16,10 @@ export function galleryOf(product: any, variant: any = null): { src: string; thu
   if (!product) return [];
   const out: { src: string; thumb: string; alt: string }[] = [];
   const seen = new Set<string>();
-  /* Only the product's main photo has a working 128px thumbnail: a gallery photo's ".png128.png" loads but draws
-     nothing (Toolino, 25 Nov 2026), so gallery thumbnails take the photo itself. */
+  /* Every thumbnail is Selldone's 128px copy ("<photo>128.png"); the CDN keeps no other size. On 25 Nov 2026 a
+     gallery photo's copy drew nothing, so gallery thumbnails took the photo itself; once the shop's photos were
+     uploaded again at 1600px (28 Nov) all 500 copies drew, and four full photos for 70px thumbnails cost about
+     2MB a product page. */
   const put = (path: string | null | undefined, alt = "", small = false) => {
     if (!path) return;
     const src = window.CDN.GET_SHOP_IMAGE_PATH(path);
@@ -31,7 +33,7 @@ export function galleryOf(product: any, variant: any = null): { src: string; thu
   for (const im of images) {
     if (!im?.path) continue;
     if (im.variant_id && (!variant || im.variant_id !== variant.id)) continue;
-    put(im.path, im.alt);
+    put(im.path, im.alt, true);
   }
   return out;
 }

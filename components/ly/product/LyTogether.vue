@@ -26,7 +26,7 @@
                   type="checkbox"
                   @change="picked = { ...picked, [x.p.id]: $event.target.checked }" /><ly-icon cls="cbx-i" name="check" /></span
             ></label>
-            <router-link :to="productTo(x.p)" aria-hidden="true" class="bt-pl" tabindex="-1"><img :src="img(x.p)" alt="" loading="lazy" /></router-link>
+            <router-link :to="productTo(x.p)" aria-hidden="true" class="bt-pl" tabindex="-1"><img :src="img(x.p)" :srcset="pset(x.p)" alt="" loading="lazy" sizes="124px" @error="dropSrcset" /></router-link>
             <div class="bt-tx">
               <span class="pc-c"
                 ><bdi>{{ i === 0 ? t("ly.pd.btThisK", "This pastry") : catTitle(catOf(x.p.category_id)) }}</bdi></span
@@ -56,6 +56,7 @@
 import LyIcon from "../LyIcon.vue";
 import { catOf, catTitle, ly, loadDm, money, priceView, productImage, productTo, unitOf } from "../ly";
 import { numberWord, togetherFor } from "./pd";
+import { dropSrcset, productSrcset } from "../../kalio/kalio-catalog";
 import { addCount } from "../../kalio/kalio-basket";
 import { currentCurrency } from "../../region-switcher/region";
 import { t } from "../../kalio/i18n/kalio-i18n";
@@ -140,6 +141,11 @@ export default {
     img(p) {
       return productImage(p);
     },
+    /* the 128px copy or a resized one at the size it is shown, the full photo as the src */
+    pset(p) {
+      return productSrcset(p);
+    },
+    dropSrcset,
     async addAll() {
       if (!this.chosen.length || this.busy) return;
       this.busy = true;

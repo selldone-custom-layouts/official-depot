@@ -4,7 +4,7 @@
  * hides itself; nothing names a product, brand, department or price.
  */
 import { bySells, catImage, catTitle, catTo, deliveryWays, inCat, isLocalWay, ly, money, priceView, productImage, productTo, shopFacts, wayIconOf } from "../../ly";
-import { catalogueRoute, dealsRoute, percentOff } from "../../../kalio/kalio-catalog";
+import { catalogueRoute, dealsRoute, dropSrcset, percentOff, productSrcset } from "../../../kalio/kalio-catalog";
 import { collectionPhoto, slotPhoto } from "../../ly-photos";
 import { currentCurrency, regionState } from "../../../region-switcher/region";
 import { brands, byBrand, firstPickupPoint, kitOf, newestOf, offersOf, shortTitle, wayNote } from "../dp";
@@ -102,6 +102,11 @@ export default {
     img(p, small = false) {
       return productImage(p, small ? 128 : null);
     },
+    /* the 128px copy or a resized one at the size it is shown, the full photo as the src */
+    pset(p) {
+      return productSrcset(p);
+    },
+    dropSrcset,
     catImg(c) {
       const own = catImage(c, 128);
       if (own) return own;

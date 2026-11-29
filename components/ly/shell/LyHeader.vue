@@ -157,7 +157,7 @@
               </div>
               <div class="dp-mega-p">
                 <router-link v-for="p in megaItems" :key="p.id" :to="productTo(p)">
-                  <span class="dp-pic"><img :src="full(p)" alt="" loading="lazy" /></span><span class="dp-mega-pt"><bdi>{{ p.title }}</bdi></span><b class="money">{{ money(priceView(shop, p).now) }}</b>
+                  <span class="dp-pic"><img v-if="megaSeen" :src="full(p)" :srcset="pset(p)" alt="" loading="lazy" sizes="200px" @error="dropSrcset" /></span><span class="dp-mega-pt"><bdi>{{ p.title }}</bdi></span><b class="money">{{ money(priceView(shop, p).now) }}</b>
                 </router-link>
               </div>
             </div>
@@ -252,7 +252,7 @@ import LyBagDrawer from "./LyBagDrawer.vue";
 import LyQuickView from "../ui/LyQuickView.vue";
 import RegionChips from "../../region-switcher/RegionChips.vue";
 import { EventBus } from "@selldone/components-vue/utils/events/EventBus.ts";
-import { catalogueRoute, dealsRoute } from "../../kalio/kalio-catalog";
+import { catalogueRoute, dealsRoute, dropSrcset, productSrcset } from "../../kalio/kalio-catalog";
 import { currencies, currentCurrency, currentLanguage, hasChoice, isRtl, regionState, showLanguages } from "../../region-switcher/region";
 import {
   bySells,
@@ -291,7 +291,7 @@ export default {
   },
   emits: ["search", "clear"],
 
-  data: () => ({ q: "", cursor: -1, moreOpen: false, rgpPos: {}, megaId: null, vw: typeof window === "undefined" ? 1440 : window.innerWidth, layer, ly, region: regionState }),
+  data: () => ({ q: "", cursor: -1, moreOpen: false, megaSeen: false, rgpPos: {}, megaId: null, vw: typeof window === "undefined" ? 1440 : window.innerWidth, layer, ly, region: regionState }),
 
   computed: {
     shop() {
@@ -461,6 +461,8 @@ export default {
 
   watch: {
     "layer.open"(id) {
+      /* the mega menu's product photos are drawn from its first opening on, not on every page load */
+      if (id === "dd-shop") this.megaSeen = true;
       if (id === "rgp") this.$nextTick(() => this.place());
       if (id !== "menu" && id !== "langsheet") this.moreOpen = false;
     },
@@ -544,6 +546,11 @@ export default {
     full(p) {
       return productImage(p);
     },
+    /* the 128px copy or a resized one at the size it is shown, the full photo as the src */
+    pset(p) {
+      return productSrcset(p);
+    },
+    dropSrcset,
     /* Department links past the first row are hidden by CSS: also out of the tab order. */
     fitRow() {
       const row = this.$refs.row;

@@ -3,7 +3,7 @@
 <template>
   <section v-if="paras.length" :aria-label="t('dp.ftr.about', 'About us')" class="dp-story">
     <div class="wrap dp-story-in">
-      <div class="dp-photo"><img v-if="slot('about')" :src="slot('about')" alt="" loading="lazy" /><img v-else-if="best[0]" :src="img(best[0])" alt="" class="cut" loading="lazy" /></div>
+      <div class="dp-photo"><img v-if="slot('about')" :src="slot('about')" alt="" loading="lazy" /><img v-else-if="best[0]" :src="img(best[0])" :srcset="pset(best[0])" alt="" class="cut" loading="lazy" sizes="(max-width: 760px) 80vw, 520px" @error="dropSrcset" /></div>
       <div>
         <span class="dp-kick">{{ t("dp.ftr.about", "About us") }}</span>
         <h2 class="dp-h dp-story-h"><bdi>{{ shopName }}</bdi></h2>

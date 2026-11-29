@@ -32,7 +32,7 @@
             <span class="brand-word"><bdi>{{ b.name }}</bdi></span>
             <b>{{ b.off ? t("dp.home.saveUpTo", "Save up to {n}%", { n: b.off }) : t("dp.home.shopBrand", "Shop the brand") }}</b>
             <span class="dp-bb-d">{{ b.off ? t("dp.home.onSelect", "on select {brand} tools", { brand: b.name }) : t("dp.home.brandP", "{brand} tools across the shop", { brand: b.name }) }}</span>
-            <span v-if="b.top" aria-hidden="true" class="dp-pic"><img :src="img(b.top)" alt="" loading="lazy" /></span>
+            <span v-if="b.top" aria-hidden="true" class="dp-pic"><img :src="img(b.top)" :srcset="pset(b.top)" alt="" loading="lazy" sizes="112px" @error="dropSrcset" /></span>
             <span class="btn sm dp-btn-w">{{ t("dp.home.shopNow", "Shop now") }}</span>
           </router-link>
         </div>

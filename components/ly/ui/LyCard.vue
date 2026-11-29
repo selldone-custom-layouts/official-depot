@@ -29,7 +29,7 @@
       <router-link :to="to"><bdi>{{ product.title }}</bdi></router-link>
     </h3>
     <div class="dp-hc-g">
-      <router-link :to="to" aria-hidden="true" class="dp-pic" tabindex="-1"><img :loading="eager ? 'eager' : 'lazy'" :src="img" alt="" decoding="async" height="320" width="320" @error="dropSrcset" /></router-link>
+      <router-link :to="to" aria-hidden="true" class="dp-pic" tabindex="-1"><img :loading="eager ? 'eager' : 'lazy'" :src="img" :srcset="srcset" alt="" decoding="async" height="320" sizes="112px" width="320" @error="dropSrcset" /></router-link>
       <div class="dp-hc-i">
         <span v-if="sku" class="dp-sku" dir="ltr">{{ t("dp.card.sku", "SKU") }}# {{ sku }}</span>
         <span :class="['dp-stock', stockCls]"><ly-icon v-if="stock > 0" name="check" />{{ stockWord }}</span>
