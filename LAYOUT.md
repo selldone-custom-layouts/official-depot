@@ -1,4 +1,5 @@
-# Depot Tool Superstore — release notes
+#. 29 Nov: on GitHub (main 4237ef1) and the official catalog entry 22 now binds deploy 855 (published in the admin page after the owner typed the authenticator code) |
+Depot Tool Superstore — release notes
 
 **Depot Tool Superstore** (package `depot-tool-superstore`) is a Layout of the Selldone shop **Toolino** (xapi `toolino-Nz2AovCw`), built for **depot.selldone.shop**. It is a skin of the Layout base (see [`BASE.md`](BASE.md)): everything that makes it this Layout is `skins/depot/skin.json` and `skins/depot/photos/`; the code, the flows and the checks are the base's.
 
